@@ -3,6 +3,7 @@ from PySide6.QtWidgets import QApplication
 from app.core.config import APP_NAME, ensure_directories
 from app.core.exceptions import ShortlabError
 from app.core.logger import setup_logger
+from app.core.media_manager import MediaManager
 from app.core.project_manager import ProjectManager
 from app.db.database import DatabaseManager
 from app.ui.main_window import MainWindow
@@ -17,11 +18,15 @@ def main() -> int:
         db.initialize()
 
         project_manager = ProjectManager(db=db)
+        media_manager = MediaManager(db=db, project_manager=project_manager)
 
         app = QApplication(sys.argv)
         app.setApplicationName(APP_NAME)
 
-        window = MainWindow(project_manager=project_manager)
+        window = MainWindow(
+            project_manager=project_manager,
+            media_manager=media_manager,
+        )
         window.show()
 
         logger.info("SHORTLAB iniciado com sucesso.")

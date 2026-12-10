@@ -16,3 +16,7 @@ class ProjectNotFoundError(ProjectError):
 
 class ValidationError(ShortlabError):
     """Dados invalidos ou inconsistentes."""
+
+
+class MediaError(ShortlabError):
+    """Erro relacionado a inspecao, importacao ou processamento de midia."""
